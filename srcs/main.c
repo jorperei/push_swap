@@ -1,24 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
+/*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/02 17:46:20 by jorperei         ###   ########.fr       */
+/*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
+/*   Updated: 2026/12/03 17:37:39 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PUSH_SWAP_H
-#define PUSH_SWAP_H
+#include "push_swap.h"
 
-typedef struct s_list
+int	main(int ac, char *av[])
 {
-	void			*content;
-	struct s_list	*next;
-	struct s_list	*prev;
-}	t_list;
 
-
-#endif
+}
