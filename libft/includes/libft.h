@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 17:38:49 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/03 16:31:17 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/07 19:05:25 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ int		ft_isascii(int c);
 int		ft_isprint(int c);
 int		ft_toupper(int c);
 int		ft_tolower(int c);
+int		ft_isspace(int c);
 
 /* ************************************************************************** */
 /*                                  strings                                   */
