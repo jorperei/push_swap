@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/03 17:48:53 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/07 19:15:22 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,5 @@
 
 int	main(int ac, char *av[])
 {
-	if (ac)
-		printf ("Av[1]: %s\n", av[1]);
+	ft_parse_input(av, ac);
 }
