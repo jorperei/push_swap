@@ -6,29 +6,33 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/09 18:48:09 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:59:46 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/push_swap.h"
+#include "push_swap.h"
 
 int	main(int ac, char *av[])
 {
-	t_stack	*a;
-	t_stack	*ahead;
+	t_stack	stacks;
+	t_node	*temp;
 	
-	a = NULL;
-	if (!fill_stack(&a, ac, av))
+	stacks.sa = NULL;
+	stacks.sb = NULL;
+	stacks.size = 0;
+	if (ac < 2)
+		return (0);
+	if (!fill_node(&stacks.sa, ac, av))
 	{
 		ft_putendl_fd("Error", 2);
 		return (1);
 	}
-	ahead = a;
-	while (a != NULL)
+	temp = stacks.sa;
+	while (temp != NULL)
 	{
-		printf("%d\n", a->value);
-		a = a->next;
+		printf("%d\n", temp->content);
+		temp = temp->next;
 	}
-	free_stack(&ahead);
+	free_nodes(&stacks.sa);
 	return (0);
 }

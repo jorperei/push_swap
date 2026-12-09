@@ -6,16 +6,16 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:22:12 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/09 18:31:50 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:54:46 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/push_swap.h"
+#include "push_swap.h"
 
-int	add_number(t_stack **stack, char *str)
+int	add_number(t_node **stack, char *str)
 {
 	long	j;
-	t_stack	*newnode;
+	t_node	*newnode;
 
 	if (!is_valid_num(str))
 		return (0);
@@ -24,13 +24,13 @@ int	add_number(t_stack **stack, char *str)
 		return (0);
 	if (is_duplicate(*stack, (int)j))
 		return (0);
-	newnode = ft_stacknew((int)j);
+	newnode = node_new((int)j);
 	if (!newnode)
 	{	
 		free(newnode);
 		return (0);
 	}
-	ft_stackadd_back(stack, newnode);
+	node_add_back(stack, newnode);
 	return (1);
 }
 
@@ -49,7 +49,7 @@ void	free_split(char **split)
 	free(split);
 	return ;
 }
-int	process_arg(t_stack **stack, char *arg)
+int	process_arg(t_node **node, char *arg)
 {
 	int	i;
 	char **ret;
@@ -63,7 +63,7 @@ int	process_arg(t_stack **stack, char *arg)
 	i = 0;
 	while (ret[i])
 	{
-		if (!add_number(stack, ret[i]))
+		if (!add_number(node, ret[i]))
 		{
 			free_split(ret);
 			return (0);
@@ -74,7 +74,7 @@ int	process_arg(t_stack **stack, char *arg)
 	return (1);
 }
 
-int	fill_stack(t_stack **tofill, int ac, char **av)
+int	fill_node(t_node **tofill, int ac, char **av)
 {
 	int	i;
 	
@@ -83,7 +83,7 @@ int	fill_stack(t_stack **tofill, int ac, char **av)
 	{
 		if (!process_arg(tofill, av[i]))
 		{
-			free_stack(tofill);
+			free_nodes(tofill);
 			return (0);
 		}
 		i++;

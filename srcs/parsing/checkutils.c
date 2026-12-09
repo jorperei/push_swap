@@ -6,11 +6,11 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:00:23 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/09 17:56:38 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:45:54 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/push_swap.h"
+#include "push_swap.h"
 
 long	ft_atol(const char *str)
 {
@@ -32,7 +32,7 @@ long	ft_atol(const char *str)
 	while (ft_isdigit(str[i]))
 	{
 		nb = nb * 10 + (str[i] - '0');
-		if (nb > INT_MAX)
+		if (nb > INT_MAX || nb < INT_MIN)
 			return (nb * sig);
 		i++;
 	}

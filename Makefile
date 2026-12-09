@@ -105,8 +105,19 @@ norm:
 	norminette $(SRCS) $(INCS_DIR)/*.h
 	make -C $(LIBFT_DIR) norm
 
+val:
+	$(RM) $(OBJS_DIR) $(NAME)
+	$(MAKE) all FLAGS="$(FLAGS) -g"
+ifdef ARGS
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./$(NAME) $(ARGS)
+else
+	ARGS=$$(shuf -i 0-2000 -n 10 | awk '{printf "%d ", $$1 - 1000}'); \
+	printf "$(B_CYAN)Args:$(RESET) $$ARGS\n"; \
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./$(NAME) $$ARGS
+endif
+
 help:
 	clear
 	$(call print_help)
 
-.PHONY: all clean fclean re norm help
+.PHONY: all clean fclean re norm help test val

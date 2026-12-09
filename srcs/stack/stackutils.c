@@ -6,74 +6,75 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:30:41 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/09 18:44:17 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:58:40 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/push_swap.h"
+#include "push_swap.h"
 
-int	is_duplicate(t_stack *stack, int value)
+int	is_duplicate(t_node *node, int value)
 {
-	while (stack != NULL)
+	while (node != NULL)
 	{
-		if (stack->value == value)
+		if (node->content == value)
 			return (1);
-		stack = stack->next;
+		node = node->next;
 	}
 	return (0);
 }
 
-t_stack	*ft_stacknew(int value)
+t_node	*node_new(int value)
 {
-	t_stack	*node;
+	t_node	*node;
 
 	node = malloc(sizeof(t_stack));
 	if (!node)
 		return (NULL);
-	node->value = value;
+	node->content = value;
 	node->next = NULL;
 	return (node);
 }
 
-t_stack	*ft_stacklast(t_stack *stack)
+t_node	*node_last(t_node *head)
 {
-	if (!stack)
+	if (!head)
 		return (NULL);
-	while (stack->next)
-		stack = stack->next;
-	return (stack);
+	while (head->next)
+		head = head->next;
+	return (head);
 }
 
-void	ft_stackadd_back(t_stack **stack, t_stack *new)
+void	node_add_back(t_node **head, t_node *new)
 {
-	t_stack	*last;
+	t_node	*last;
 
-	if (!stack || !new)
+	if (!head || !new)
 		return ;
-	if (!*stack)
+	if (!*head)
 	{
-		*stack = new;
+		*head = new;
 		return ;
 	}
-	last = ft_stacklast(*stack);
+	last = node_last(*head);
 	last->next = new;
 }
 
-void	free_stack(t_stack **stack)
+void	free_nodes(t_node **head)
 {
-	t_stack	*temp;
-	t_stack *current;
+	t_node	*temp;
+	t_node	*current;
 	
-	if (!stack)
+	if (!head)
 		return ;
-	current = *stack;
+	current = *head;
+	temp = NULL;
 	while (current != NULL)
 	{
 		temp = current->next;
 		free(current);
 		current = temp;
 	}
-	*stack = NULL;
+	*head = NULL;
 	return ;
 }
 
