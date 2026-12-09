@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/09 18:03:22 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:48:09 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,20 +15,20 @@
 int	main(int ac, char *av[])
 {
 	t_stack	*a;
-	t_stack	*b;
+	t_stack	*ahead;
 	
-	/*if (ac)
-		printf ("Av[1]: %s\n", av[1]);*/
 	a = NULL;
 	if (!fill_stack(&a, ac, av))
 	{
-		ft_putstr_fd("Error\n", 2);
+		ft_putendl_fd("Error", 2);
 		return (1);
 	}
+	ahead = a;
 	while (a != NULL)
 	{
-		printf("%d\n", teste->value);
-		teste = teste->next;
+		printf("%d\n", a->value);
+		a = a->next;
 	}
+	free_stack(&ahead);
 	return (0);
 }

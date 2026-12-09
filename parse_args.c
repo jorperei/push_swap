@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:22:12 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/09 17:58:41 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:31:50 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,10 @@ int	add_number(t_stack **stack, char *str)
 		return (0);
 	newnode = ft_stacknew((int)j);
 	if (!newnode)
+	{	
+		free(newnode);
 		return (0);
+	}
 	ft_stackadd_back(stack, newnode);
 	return (1);
 }
