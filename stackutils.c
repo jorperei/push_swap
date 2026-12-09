@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:30:41 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/08 21:01:22 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:23:25 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ void	ft_stackadd_back(t_stack **stack, t_stack *new)
 		*stack = new;
 		return ;
 	}
-	last = ft_lstlast(*stack);
+	last = ft_stacklast(*stack);
 	last->next = new;
 }
 

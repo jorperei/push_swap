@@ -6,17 +6,17 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:00:23 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/08 20:44:30 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:56:38 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/push_swap.h"
 
-int	ft_atol(const char *str)
+long	ft_atol(const char *str)
 {
-	int	i;
-	int	sig;
-	int	nb;
+	int		i;
+	int		sig;
+	long	nb;
 
 	i = 0;
 	while ((str[i] >= 9 && str[i] <= 13) || (str[i] == 32))
@@ -32,7 +32,7 @@ int	ft_atol(const char *str)
 	while (ft_isdigit(str[i]))
 	{
 		nb = nb * 10 + (str[i] - '0');
-		if (nb > (long)INT_MAX + 1)
+		if (nb > INT_MAX)
 			return (nb * sig);
 		i++;
 	}

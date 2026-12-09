@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/08 21:34:24 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:55:48 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	free_split(char **split);
 int		process_arg(t_stack **stack, char *arg);
 
 int		is_valid_num(char *str);
-int		ft_atol(const char *str);
+long	ft_atol(const char *str);
 
 int		is_duplicate(t_stack *stack, int value);
 t_stack	*ft_stacknew(int value);
