@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/09 19:57:20 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:50:05 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,5 +44,7 @@ void	free_split(char **split);
 
 int		is_valid_num(char *str);
 long	ft_atol(const char *str);
+
+void	fix_list(t_node **s);
 
 #endif

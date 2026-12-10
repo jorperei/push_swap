@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:49:28 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/10 18:15:04 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:18:21 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,4 +23,5 @@ void	swap(t_node **s)
 	(*s)->next = temp->next;
 	temp->next = *s;
 	(*s) = temp;
+	fix_list(s);
 }

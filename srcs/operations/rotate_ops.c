@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:50:20 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/10 19:00:16 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:18:25 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,4 +25,20 @@ void	rotate(t_node **s)
 	(*s)->next = NULL;
 	last->next = (*s);
 	(*s) = temp;
+	fix_list(s);
+}
+
+void fix_list(t_node **s)
+{
+	t_node *prev;
+	t_node *trav;
+
+	trav = (*s);
+	prev = NULL;
+	while (trav)
+	{
+		trav->prev = prev;
+		prev = trav;
+		trav = trav->next;
+	}
 }

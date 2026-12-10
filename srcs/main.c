@@ -6,16 +6,18 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/09 19:59:46 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:19:45 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
 
 int	main(int ac, char *av[])
 {
 	t_stack	stacks;
 	t_node	*temp;
+	t_node	*last;
 	
 	stacks.sa = NULL;
 	stacks.sb = NULL;
@@ -28,10 +30,16 @@ int	main(int ac, char *av[])
 		return (1);
 	}
 	temp = stacks.sa;
+	last = node_last(stacks.sa);
 	while (temp != NULL)
 	{
 		printf("%d\n", temp->content);
 		temp = temp->next;
+	}
+	while (last)
+	{
+		printf("%i\n", last->content);
+		last = last->prev;
 	}
 	free_nodes(&stacks.sa);
 	return (0);
