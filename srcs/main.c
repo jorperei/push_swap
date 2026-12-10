@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/10 21:19:45 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:17:27 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	main(int ac, char *av[])
 	t_stack	stacks;
 	t_node	*temp;
 	t_node	*last;
-	
+
 	stacks.sa = NULL;
 	stacks.sb = NULL;
 	stacks.size = 0;

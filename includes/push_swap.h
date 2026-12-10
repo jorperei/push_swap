@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/10 22:09:05 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/10 22:17:05 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,9 @@ typedef struct s_node
 
 typedef struct s_stack
 {
-	t_node	*sa;
-	t_node	*sb;
-	int		size;
+	t_node		*sa;
+	t_node		*sb;
+	int			size;
 	t_strategy	strategy;
 	t_bench		bench;
 }	t_stack;

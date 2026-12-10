@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_ops.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:50:25 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/10 21:17:26 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:15:47 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	push(t_node **one, t_node **two)
 {
 	t_node	*temp;
-	
+
 	if (!one || !two || !(*two))
 		return ;
 	temp = NULL;

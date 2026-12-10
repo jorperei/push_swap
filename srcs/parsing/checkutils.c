@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checkutils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:00:23 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/09 19:45:54 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:13:44 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,4 +58,3 @@ int	is_valid_num(char *str)
 	}
 	return (1);
 }
-

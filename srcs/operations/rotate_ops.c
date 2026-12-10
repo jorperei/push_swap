@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rotate_ops.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:50:20 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/10 21:18:25 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:16:25 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	rotate(t_node **s)
 {
 	t_node	*temp;
 	t_node	*last;
-	
+
 	if (!s || !(*s))
 		return ;
 	temp = NULL;
@@ -28,10 +28,10 @@ void	rotate(t_node **s)
 	fix_list(s);
 }
 
-void fix_list(t_node **s)
+void	fix_list(t_node **s)
 {
-	t_node *prev;
-	t_node *trav;
+	t_node	*prev;
+	t_node	*trav;
 
 	trav = (*s);
 	prev = NULL;
