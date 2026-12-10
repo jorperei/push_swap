@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/10 20:50:05 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:09:05 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,23 @@
 
 # include "libft.h"
 # include <fcntl.h>
+
+typedef enum e_strategy
+{
+	ADAPTIVE,
+	SIMPLE,
+	MEDIUM,
+	COMPLEX
+}	t_strategy;
+
+typedef struct s_bench
+{
+	int		display;
+	double	disorder;
+	char	*strategy;
+	char	*big_o;
+	int		moves[11];
+}	t_bench;
 
 typedef struct s_node
 {
@@ -29,6 +46,8 @@ typedef struct s_stack
 	t_node	*sa;
 	t_node	*sb;
 	int		size;
+	t_strategy	strategy;
+	t_bench		bench;
 }	t_stack;
 
 t_node	*node_new(int value);
