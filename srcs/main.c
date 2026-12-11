@@ -6,11 +6,12 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/11 20:02:13 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/11 20:18:50 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
 
 int	main(int ac, char *av[])
 {
@@ -27,11 +28,19 @@ int	main(int ac, char *av[])
 		ft_putendl_fd("Error", 2);
 		return (1);
 	}
-	printf ("Disorder: %i\n", disorder(&stacks.sa));
+	temp = stacks.sa;
+	printf ("Disorder: %i\n\n", disorder(&temp));
+	while (temp != NULL)
+	{
+		printf("Stack antes: %d\n", temp->content);
+		temp = temp->next;
+	}
+	printf("\n");
+	swap(&stacks.sa);
 	temp = stacks.sa;
 	while (temp != NULL)
 	{
-		printf("%d\n", temp->content);
+		printf("Stack depois: %d\n", temp->content);
 		temp = temp->next;
 	}
 	free_nodes(&stacks.sa);

@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:30:41 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/09 19:58:40 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:29:39 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ t_node	*node_new(int value)
 {
 	t_node	*node;
 
-	node = malloc(sizeof(t_stack));
+	node = malloc(sizeof(t_node));
 	if (!node)
 		return (NULL);
 	node->content = value;
@@ -63,7 +63,7 @@ void	free_nodes(t_node **head)
 {
 	t_node	*temp;
 	t_node	*current;
-	
+
 	if (!head)
 		return ;
 	current = *head;

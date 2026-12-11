@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/11 20:03:29 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/11 20:23:57 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,23 @@
 
 # include "libft.h"
 # include <fcntl.h>
+
+typedef enum e_strategy
+{
+	ADAPTIVE,
+	SIMPLE,
+	MEDIUM,
+	COMPLEX
+}	t_strategy;
+
+typedef struct s_bench
+{
+	int		display;
+	double	disorder;
+	char	*strategy;
+	char	*big_o;
+	int		moves[11];
+}	t_bench;
 
 typedef struct s_node
 {
@@ -26,9 +43,11 @@ typedef struct s_node
 
 typedef struct s_stack
 {
-	t_node	*sa;
-	t_node	*sb;
-	int		size;
+	t_node		*sa;
+	t_node		*sb;
+	int			size;
+	t_strategy	strategy;
+	t_bench		bench;
 }	t_stack;
 
 t_node		*node_new(int value);
@@ -45,7 +64,13 @@ void		free_split(char **split);
 int			is_valid_num(char *str);
 long		ft_atol(const char *str);
 
-int			disorder(t_node **s);
+double		disorder(t_node **s);
 int			stack_size(t_node **s);
+
+void		fix_list(t_node **s);
+void		swap(t_node **s);
+void		push(t_node **one, t_node **two);
+void		rotate(t_node **s);
+void		reverse_rotate(t_node **s);
 
 #endif

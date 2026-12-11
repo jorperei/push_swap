@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:22:12 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/09 19:54:46 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:29:18 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	add_number(t_node **stack, char *str)
 		return (0);
 	newnode = node_new((int)j);
 	if (!newnode)
-	{	
+	{
 		free(newnode);
 		return (0);
 	}
@@ -49,10 +49,11 @@ void	free_split(char **split)
 	free(split);
 	return ;
 }
+
 int	process_arg(t_node **node, char *arg)
 {
-	int	i;
-	char **ret;
+	int		i;
+	char	**ret;
 
 	ret = ft_split(arg, ' ');
 	if (!ret || ret[0] == NULL)
@@ -77,7 +78,7 @@ int	process_arg(t_node **node, char *arg)
 int	fill_node(t_node **tofill, int ac, char **av)
 {
 	int	i;
-	
+
 	i = 1;
 	while (i < ac)
 	{
@@ -88,6 +89,6 @@ int	fill_node(t_node **tofill, int ac, char **av)
 		}
 		i++;
 	}
+	fix_list(tofill);
 	return (1);
 }
-
