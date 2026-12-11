@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/09 19:59:46 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/11 20:02:13 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ int	main(int ac, char *av[])
 		ft_putendl_fd("Error", 2);
 		return (1);
 	}
+	printf ("Disorder: %i\n", disorder(&stacks.sa));
 	temp = stacks.sa;
 	while (temp != NULL)
 	{
