@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/10 20:50:05 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:39:55 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,5 +46,9 @@ int		is_valid_num(char *str);
 long	ft_atol(const char *str);
 
 void	fix_list(t_node **s);
+void	swap(t_node **s);
+void	push(t_node **one, t_node **two);
+void	rotate(t_node **s);
+void	reverse_rotate(t_node **s);
 
 #endif

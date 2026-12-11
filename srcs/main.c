@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/10 21:19:45 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:21:43 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ int	main(int ac, char *av[])
 {
 	t_stack	stacks;
 	t_node	*temp;
-	t_node	*last;
 	
 	stacks.sa = NULL;
 	stacks.sb = NULL;
@@ -30,16 +29,18 @@ int	main(int ac, char *av[])
 		return (1);
 	}
 	temp = stacks.sa;
-	last = node_last(stacks.sa);
 	while (temp != NULL)
 	{
-		printf("%d\n", temp->content);
+		printf("Stack antes: %d\n", temp->content);
 		temp = temp->next;
 	}
-	while (last)
+	printf("\n");
+	swap(&stacks.sa);
+	temp = stacks.sa;
+	while (temp != NULL)
 	{
-		printf("%i\n", last->content);
-		last = last->prev;
+		printf("Stack depois: %d\n", temp->content);
+		temp = temp->next;
 	}
 	free_nodes(&stacks.sa);
 	return (0);

@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:22:12 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/09 19:54:46 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:32:43 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,7 @@ int	fill_node(t_node **tofill, int ac, char **av)
 		}
 		i++;
 	}
+	fix_list(tofill);
 	return (1);
 }
 
