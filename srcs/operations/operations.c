@@ -6,13 +6,13 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:12:01 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/14 20:32:41 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/14 21:10:44 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	swap(t_node **s)
+/* void	swap(t_node **s)
 {
 	t_node	*temp;
 
@@ -57,7 +57,7 @@ void	rotate(t_node **s)
 	fix_list(s);
 }
 
-void	reverse_rotate(t_node **s)
+void	rrotate(t_node **s)
 {
 	t_node	*last;
 
@@ -83,4 +83,4 @@ void	fix_list(t_node **s)
 		prev = trav;
 		trav = trav->next;
 	}
-}
+} */

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/11 18:30:32 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/14 21:06:45 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define PUSH_SWAP_H
 
 # include "libft.h"
+#include <stdio.h>
 # include <fcntl.h>
 
 typedef enum e_strategy
@@ -64,10 +65,26 @@ void	free_split(char **split);
 int		is_valid_num(char *str);
 long	ft_atol(const char *str);
 
-void	fix_list(t_node **s);
+
+//ops
 void	swap(t_node **s);
+void	sa(t_stack *stack);
+void	sb(t_stack *stack);
+void	ss(t_stack *stack);
+
 void	push(t_node **one, t_node **two);
+void	pa(t_stack *stack);
+void	pb(t_stack *stack);
+void	fix_list(t_node **s);
+
 void	rotate(t_node **s);
-void	reverse_rotate(t_node **s);
+void	ra(t_stack *stack);
+void	rb(t_stack *stack);
+void	rr(t_stack *stack);
+
+void	rrotate(t_node **s);
+void	rra(t_stack *stack);
+void	rrb(t_stack *stack);
+void	rrr(t_stack *stack);
 
 #endif
