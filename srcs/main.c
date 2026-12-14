@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/14 21:16:03 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/14 21:32:09 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 void	print_both_stacks(t_stack *stacks, char *label)
 {
 	t_node	*temp;
+	int sum = 0;
 
 	printf("\n=== %s ===\n", label);
 	printf("Stack A: ");
@@ -32,6 +33,9 @@ void	print_both_stacks(t_stack *stacks, char *label)
 		temp = temp->next;
 	}
 	printf("\n\n");
+	for (int i = 0; i < 11; i++)
+		sum += stacks->bench.moves[i];
+	printf("Ops count: %i\n", sum);
 }
 
 void	ft_test_print(t_stack *stacks)
@@ -62,6 +66,8 @@ int	main(int ac, char *av[])
 		return (1);
 	}
 	ft_test_print(&stacks);
+	// todo get disorder
+	// todo selec 
 	free_nodes(&stacks.sa);
 	free_nodes(&stacks.sb);
 	return (0);
