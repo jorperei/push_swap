@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:12:01 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/11 18:29:57 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/14 19:05:26 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,14 +58,11 @@ void	rotate(t_node **s)
 
 void	reverse_rotate(t_node **s)
 {
-	t_node *temp;
 	t_node *last;
 	
 	if (!s || !(*s))
 		return ;
-	temp = NULL;
 	last = node_last(*s);
-	temp = (last);
 	last->prev->next = NULL;
 	last->next = (*s);
 	(*s) = last; 

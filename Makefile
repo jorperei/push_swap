@@ -4,7 +4,6 @@ MAKEFLAGS += -s
 NAME = push_swap
 
 PROJECT = Push_Swap
-USER = fedacax
 
 SRCS_DIR = srcs
 OBJS_DIR = obj
