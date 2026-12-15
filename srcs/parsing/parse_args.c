@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:22:12 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/15 20:08:15 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/15 21:00:01 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ int	process_arg(t_node **node, char *arg)
 	return (1);
 }
 
-int	fill_node(t_stack *stack, int ac, char **av)
+int	fill_node(t_stack *stacks, int ac, char **av)
 {
 	int	i;
 
@@ -84,19 +84,21 @@ int	fill_node(t_stack *stack, int ac, char **av)
 	{
 		if (av[i][0] == '-' && av[i][1] == '-')
 		{
-			if (stack->sa || !flag_selector(stack, av[i]))
+			if (stacks->sa || !flag_selector(stacks, av[i]))
 			{
-				free_nodes(&stack->sa);
+				free_nodes(&stacks->sa);
 				return (0);
 			}
 		}
-		else if (!process_arg(&stack->sa, av[i]))
+		else if (!process_arg(&stacks->sa, av[i]))
 		{
-			free_nodes(&stack->sa);
+			free_nodes(&stacks->sa);
 			return (0);
 		}
 		i++;
 	}
-	fix_list(&stack->sa);
+	if (!stacks->sa)
+		return (0);
+	fix_list(&stacks->sa);
 	return (1);
 }

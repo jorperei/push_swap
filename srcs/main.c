@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/15 20:42:56 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/15 21:01:09 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,8 +66,9 @@ int	main(int ac, char *av[])
 		ft_putendl_fd("Error", 2);
 		return (1);
 	}
-	printf ("Disorder: %f\n\n", disorder(stacks.sa));
+	stacks.bench.disorder = disorder(&stacks.sa);
 	printf("\n");
+	printf("disorder is: %f\n", stacks.bench.disorder);
 	printf("Strat is: %u\n", stacks.strategy);
 	printf("Bench mode: %u\n", stacks.bench.display);
 	ft_test_print(&stacks);

@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/15 20:46:20 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/15 21:00:50 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,13 +62,13 @@ void	node_add_back(t_node **head, t_node *new);
 int		is_duplicate(t_node *head, int value);
 void	free_nodes(t_node **head);
 
-int		fill_node(t_stack *stack, int ac, char **av);
+int		fill_node(t_stack *stacks, int ac, char **av);
 int		process_arg(t_node **head, char *arg);
 int		add_number(t_node **head, char *str);
 void	free_split(char **split);
 
-int		flag_selector(t_stack *stack, char *av);
-int		set_strat(t_stack *stack, t_strategy strat);
+int		flag_selector(t_stack *stacks, char *av);
+int		set_strat(t_stack *stacks, t_strategy strat);
 
 int		is_valid_num(char *str);
 long	ft_atol(const char *str);
