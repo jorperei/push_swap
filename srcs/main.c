@@ -3,46 +3,77 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/15 16:16:09 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/15 20:42:56 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
+
+void	print_both_stacks(t_stack *stacks, char *label)
+{
+	t_node	*temp;
+	int		sum;
+
+	printf("\n=== %s ===\n", label);
+	printf("Stack A: ");
+	temp = stacks->sa;
+	while (temp != NULL)
+	{
+		printf("%d ", temp->content);
+		temp = temp->next;
+	}
+	printf("\n\nStack B: ");
+	temp = stacks->sb;
+	while (temp != NULL)
+	{
+		printf("%d ", temp->content);
+		temp = temp->next;
+	}
+	printf("\n\n");
+	sum = 0;
+	for (int i = 0; i < 11; i++)
+		sum += stacks->bench.moves[i];
+	printf("Ops count: %i\n", sum);
+}
+
+void	ft_test_print(t_stack *stacks)
+{
+	print_both_stacks(stacks, "Before");
+	pb(stacks);
+	pb(stacks);
+	pb(stacks);
+	ss(stacks);
+	rr(stacks);
+	rrr(stacks);
+	pa(stacks);
+	pa(stacks);
+	pa(stacks);
+	print_both_stacks(stacks, "After");
+}
 
 int	main(int ac, char *av[])
 {
 	t_stack	stacks;
-	t_node	*temp;
-	
-	stacks.sa = NULL;
-	stacks.sb = NULL;
-	stacks.size = 0;
+
+	ft_bzero(&stacks, sizeof(t_stack));
 	if (ac < 2)
 		return (0);
-	if (!fill_node(&stacks.sa, ac, av))
+	if (!fill_node(&stacks, ac, av))
 	{
 		ft_putendl_fd("Error", 2);
 		return (1);
 	}
-	temp = stacks.sa;
-	printf ("Disorder: %f\n\n", disorder(&temp));
-	while (temp != NULL)
-	{
-		printf("Stack antes: %d\n", temp->content);
-		temp = temp->next;
-	}
+	printf ("Disorder: %f\n\n", disorder(stacks.sa));
 	printf("\n");
-	swap(&stacks.sa);
-	temp = stacks.sa;
-	while (temp != NULL)
-	{
-		printf("Stack depois: %d\n", temp->content);
-		temp = temp->next;
-	}
+	printf("Strat is: %u\n", stacks.strategy);
+	printf("Bench mode: %u\n", stacks.bench.display);
+	ft_test_print(&stacks);
+	// todo get disorder
+	// todo selec 
 	free_nodes(&stacks.sa);
+	free_nodes(&stacks.sb);
 	return (0);
 }

@@ -4,7 +4,6 @@ MAKEFLAGS += -s
 NAME = push_swap
 
 PROJECT = Push_Swap
-USER = fedacax
 
 SRCS_DIR = srcs
 OBJS_DIR = obj
@@ -114,6 +113,17 @@ else
 	ARGS=$$(shuf -i 0-2000 -n 10 | awk '{printf "%d ", $$1 - 1000}'); \
 	printf "$(B_CYAN)Args:$(RESET) $$ARGS\n"; \
 	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./$(NAME) $$ARGS
+endif
+
+test:
+	$(RM) $(OBJS_DIR) $(NAME)
+	$(MAKE) all FLAGS="$(FLAGS) -g"
+ifdef ARGS
+	./$(NAME) $(ARGS)
+else
+	ARGS=$$(shuf -i 0-2000 -n 10 | awk '{printf "%d ", $$1 - 1000}'); \
+	printf "\n$(B_CYAN)Args:$(RESET) $$ARGS\n\n"; \
+	./$(NAME) $$ARGS
 endif
 
 help:

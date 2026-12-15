@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/11 20:23:57 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/15 20:46:20 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,9 @@
 # define PUSH_SWAP_H
 
 # include "libft.h"
+# include <stdio.h>
 # include <fcntl.h>
+# include <stdbool.h>
 
 typedef enum e_strategy
 {
@@ -26,7 +28,7 @@ typedef enum e_strategy
 
 typedef struct s_bench
 {
-	int		display;
+	bool	display;
 	double	disorder;
 	char	*strategy;
 	char	*big_o;
@@ -39,6 +41,7 @@ typedef struct s_node
 	struct s_node	*prev;
 	int				content;
 	int				index;
+	int				size;
 }	t_node;
 
 typedef struct s_stack
@@ -47,30 +50,51 @@ typedef struct s_stack
 	t_node		*sb;
 	int			size;
 	t_strategy	strategy;
+	bool		has_strategy;
 	t_bench		bench;
 }	t_stack;
 
-t_node		*node_new(int value);
-t_node		*node_last(t_node *head);
-void		node_add_back(t_node **head, t_node *new);
-int			is_duplicate(t_node *head, int value);
-void		free_nodes(t_node **head);
+/* --- PARSING & UTILS --- */
 
-int			fill_node(t_node **head, int ac, char **av);
-int			process_arg(t_node **head, char *arg);
-int			add_number(t_node **head, char *str);
-void		free_split(char **split);
+t_node	*node_new(int value);
+t_node	*node_last(t_node *head);
+void	node_add_back(t_node **head, t_node *new);
+int		is_duplicate(t_node *head, int value);
+void	free_nodes(t_node **head);
 
-int			is_valid_num(char *str);
-long		ft_atol(const char *str);
+int		fill_node(t_stack *stack, int ac, char **av);
+int		process_arg(t_node **head, char *arg);
+int		add_number(t_node **head, char *str);
+void	free_split(char **split);
 
-double		disorder(t_node **s);
-int			stack_size(t_node **s);
+int		flag_selector(t_stack *stack, char *av);
+int		set_strat(t_stack *stack, t_strategy strat);
 
-void		fix_list(t_node **s);
-void		swap(t_node **s);
-void		push(t_node **one, t_node **two);
-void		rotate(t_node **s);
-void		reverse_rotate(t_node **s);
+int		is_valid_num(char *str);
+long	ft_atol(const char *str);
+
+double	disorder(t_node **s);
+int		stack_size(t_node **s);
+
+/* --- OPS --- */
+void	swap(t_node **s);
+void	sa(t_stack *stack);
+void	sb(t_stack *stack);
+void	ss(t_stack *stack);
+
+void	push(t_node **one, t_node **two);
+void	pa(t_stack *stack);
+void	pb(t_stack *stack);
+void	fix_list(t_node **s);
+
+void	rotate(t_node **s);
+void	ra(t_stack *stack);
+void	rb(t_stack *stack);
+void	rr(t_stack *stack);
+
+void	rrotate(t_node **s);
+void	rra(t_stack *stack);
+void	rrb(t_stack *stack);
+void	rrr(t_stack *stack);
 
 #endif

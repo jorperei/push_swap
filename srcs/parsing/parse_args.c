@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:22:12 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/11 18:29:18 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/15 20:08:15 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,20 +75,28 @@ int	process_arg(t_node **node, char *arg)
 	return (1);
 }
 
-int	fill_node(t_node **tofill, int ac, char **av)
+int	fill_node(t_stack *stack, int ac, char **av)
 {
 	int	i;
 
 	i = 1;
 	while (i < ac)
 	{
-		if (!process_arg(tofill, av[i]))
+		if (av[i][0] == '-' && av[i][1] == '-')
 		{
-			free_nodes(tofill);
+			if (stack->sa || !flag_selector(stack, av[i]))
+			{
+				free_nodes(&stack->sa);
+				return (0);
+			}
+		}
+		else if (!process_arg(&stack->sa, av[i]))
+		{
+			free_nodes(&stack->sa);
 			return (0);
 		}
 		i++;
 	}
-	fix_list(tofill);
+	fix_list(&stack->sa);
 	return (1);
 }

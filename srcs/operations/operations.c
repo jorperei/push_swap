@@ -3,19 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:12:01 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/11 18:29:57 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/14 21:10:44 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	swap(t_node **s)
+/* void	swap(t_node **s)
 {
 	t_node	*temp;
-	
+
 	if (!s || !(*s) || !(*s)->next)
 		return ;
 	temp = NULL;
@@ -29,7 +29,7 @@ void	swap(t_node **s)
 void	push(t_node **one, t_node **two)
 {
 	t_node	*temp;
-	
+
 	if (!one || !two || !(*two))
 		return ;
 	temp = NULL;
@@ -40,6 +40,7 @@ void	push(t_node **one, t_node **two)
 	fix_list(one);
 	fix_list(two);
 }
+
 void	rotate(t_node **s)
 {
 	t_node	*temp;
@@ -56,23 +57,20 @@ void	rotate(t_node **s)
 	fix_list(s);
 }
 
-void	reverse_rotate(t_node **s)
+void	rrotate(t_node **s)
 {
-	t_node *temp;
-	t_node *last;
-	
+	t_node	*last;
+
 	if (!s || !(*s))
 		return ;
-	temp = NULL;
 	last = node_last(*s);
-	temp = (last);
 	last->prev->next = NULL;
 	last->next = (*s);
-	(*s) = last; 
+	(*s) = last;
 	fix_list(s);
 }
 
-void fix_list(t_node **s)
+void	fix_list(t_node **s)
 {
 	t_node	*prev;
 	t_node	*trav;
@@ -85,4 +83,4 @@ void fix_list(t_node **s)
 		prev = trav;
 		trav = trav->next;
 	}
-}
+} */
