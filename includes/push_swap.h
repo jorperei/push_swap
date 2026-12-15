@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/14 21:06:45 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/15 20:27:26 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,9 @@
 # define PUSH_SWAP_H
 
 # include "libft.h"
-#include <stdio.h>
+# include <stdio.h>
 # include <fcntl.h>
+# include <stdbool.h>
 
 typedef enum e_strategy
 {
@@ -27,7 +28,7 @@ typedef enum e_strategy
 
 typedef struct s_bench
 {
-	int		display;
+	bool	display;
 	double	disorder;
 	char	*strategy;
 	char	*big_o;
@@ -40,6 +41,7 @@ typedef struct s_node
 	struct s_node	*prev;
 	int				content;
 	int				index;
+	int				size;
 }	t_node;
 
 typedef struct s_stack
@@ -48,6 +50,7 @@ typedef struct s_stack
 	t_node		*sb;
 	int			size;
 	t_strategy	strategy;
+	bool		has_strategy;
 	t_bench		bench;
 }	t_stack;
 
@@ -57,14 +60,16 @@ void	node_add_back(t_node **head, t_node *new);
 int		is_duplicate(t_node *head, int value);
 void	free_nodes(t_node **head);
 
-int		fill_node(t_node **head, int ac, char **av);
+int		fill_node(t_stack *stack, int ac, char **av);
 int		process_arg(t_node **head, char *arg);
 int		add_number(t_node **head, char *str);
 void	free_split(char **split);
 
+int		flag_selector(t_stack *stack, char *av);
+int		set_strat(t_stack *stack, t_strategy strat);
+
 int		is_valid_num(char *str);
 long	ft_atol(const char *str);
-
 
 //ops
 void	swap(t_node **s);
