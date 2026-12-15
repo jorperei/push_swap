@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/11 20:18:50 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:16:09 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	main(int ac, char *av[])
 		return (1);
 	}
 	temp = stacks.sa;
-	printf ("Disorder: %i\n\n", disorder(&temp));
+	printf ("Disorder: %f\n\n", disorder(&temp));
 	while (temp != NULL)
 	{
 		printf("Stack antes: %d\n", temp->content);
