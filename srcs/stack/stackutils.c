@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:30:41 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/15 20:25:25 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/15 22:29:41 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,6 @@ t_node	*node_new(int value)
 		return (NULL);
 	node->content = value;
 	node->next = NULL;
-	node->size++;
 	return (node);
 }
 

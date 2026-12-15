@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/15 21:01:09 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/15 22:34:49 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,16 +41,12 @@ void	print_both_stacks(t_stack *stacks, char *label)
 
 void	ft_test_print(t_stack *stacks)
 {
+	printf("\ndisorder is: %f\n", stacks->bench.disorder);
+	printf("Strat is: %u\n", stacks->strategy);
+	printf("Bench mode: %u\n", stacks->bench.display);
+	printf("Stack size: %i\n", stacks->size);
 	print_both_stacks(stacks, "Before");
-	pb(stacks);
-	pb(stacks);
-	pb(stacks);
-	ss(stacks);
-	rr(stacks);
-	rrr(stacks);
-	pa(stacks);
-	pa(stacks);
-	pa(stacks);
+
 	print_both_stacks(stacks, "After");
 }
 
@@ -66,14 +62,10 @@ int	main(int ac, char *av[])
 		ft_putendl_fd("Error", 2);
 		return (1);
 	}
-	stacks.bench.disorder = disorder(&stacks.sa);
-	printf("\n");
-	printf("disorder is: %f\n", stacks.bench.disorder);
-	printf("Strat is: %u\n", stacks.strategy);
-	printf("Bench mode: %u\n", stacks.bench.display);
+
+	select_sort(&stacks);
 	ft_test_print(&stacks);
-	// todo get disorder
-	// todo selec 
+
 	free_nodes(&stacks.sa);
 	free_nodes(&stacks.sb);
 	return (0);
