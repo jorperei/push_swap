@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
+/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/15 22:14:10 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/16 16:47:47 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,5 +100,6 @@ void	rrr(t_stack *stack);
 /* --- desorder --- */
 
 void	select_sort(t_stack *stacks);
+void	sort_three_args(t_stack *stack);
 
 #endif
