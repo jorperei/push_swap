@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/16 16:47:47 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:51:36 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ typedef struct s_node
 	struct s_node	*prev;
 	int				content;
 	int				index;
+	int				rank;
 	int				size;
 }	t_node;
 
