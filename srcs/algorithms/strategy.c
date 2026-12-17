@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 13:48:42 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/17 15:35:48 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/17 16:36:57 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	select_sort(t_stack *stacks)
 	if (stacks->has_strategy && stacks->strategy != ADAPTIVE)
 	{
 		if (stacks->strategy == SIMPLE)
-			printf("todo: selection_sort");
+			selection_sort(stacks);
 		else if (stacks->strategy == MEDIUM)
 			printf("todo: chunk_sort");
 		else if (stacks->strategy == COMPLEX)
@@ -25,7 +25,7 @@ void	select_sort(t_stack *stacks)
 		return ;
 	}
 	if (stacks->bench.disorder < 0.2)
-		printf("todo: selection_sort");
+		selection_sort(stacks);
 	else if (stacks->bench.disorder < 0.5)
 		printf("todo: chunk_sort");
 	else

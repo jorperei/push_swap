@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/16 16:47:47 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:09:12 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ typedef struct s_node
 	struct s_node	*next;
 	struct s_node	*prev;
 	int				content;
-	int				index;
 	int				size;
 }	t_node;
 
@@ -49,6 +48,7 @@ typedef struct s_stack
 	t_node		*sa;
 	t_node		*sb;
 	int			size;
+	int			index;
 	t_strategy	strategy;
 	bool		has_strategy;
 	t_bench		bench;
@@ -98,8 +98,15 @@ void	rrb(t_stack *stack);
 void	rrr(t_stack *stack);
 
 /* --- desorder --- */
-
 void	select_sort(t_stack *stacks);
-void	sort_three_args(t_stack *stack);
+void	sort_three(t_stack *stack);
+
+/* --- simple --- */
+void	selection_sort(t_stack *stack);
+void	rotate_mim_to_top(t_stack *stack);
+int		find_min(t_stack *stack);
+
+/* --- test --- */
+void	print_both_stacks(t_stack *stacks, char *label);
 
 #endif
