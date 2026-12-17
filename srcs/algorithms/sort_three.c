@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:05:03 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/17 15:27:34 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/17 15:33:57 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,3 @@ void	sort_three(t_stack *stack)
 	if (stack->sa->content > stack->sa->next->content)
 		sa(stack);
 }
-/* 
-Maior no topo? Manda-o para o fim com ra.
-Maior no meio? Manda-o para o fim com rra.
-Maior no fim? Não faz nada.
-*/

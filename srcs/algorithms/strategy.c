@@ -6,13 +6,13 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 13:48:42 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/17 14:17:32 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/17 15:35:48 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void select_sort(t_stack *stacks)
+void	select_sort(t_stack *stacks)
 {
 	if (stacks->has_strategy && stacks->strategy != ADAPTIVE)
 	{
@@ -36,6 +36,7 @@ int	stack_size(t_node **s)
 {
 	unsigned int	i;
 	t_node			*temp;
+
 	i = 0;
 	temp = (*s);
 	while (temp)
@@ -45,13 +46,14 @@ int	stack_size(t_node **s)
 	}
 	return (i);
 }
+
 double	disorder(t_node **s)
 {
 	unsigned int	mistakes;
 	unsigned int	total_pairs;
 	t_node			*temp;
 	t_node			*trav;
-	
+
 	if (!s || !(*s) || !(*s)->next)
 		return (-1);
 	temp = NULL;
@@ -60,7 +62,7 @@ double	disorder(t_node **s)
 	mistakes = 0;
 	total_pairs = stack_size(s) * (stack_size(s) - 1) / 2;
 	while (temp)
-	{	
+	{
 		trav = temp->next;
 		while (trav)
 		{
