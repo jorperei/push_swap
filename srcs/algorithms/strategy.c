@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   disorder.c                                         :+:      :+:    :+:   */
+/*   strategy.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/11 18:34:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/15 22:34:42 by fedacax          ###   ########.fr       */
+/*   Created: 2026/12/17 13:48:42 by fedacax           #+#    #+#             */
+/*   Updated: 2026/12/17 14:17:32 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,6 @@
 
 void select_sort(t_stack *stacks)
 {
-	stacks->bench.disorder = disorder(&stacks->sa);
-	stacks->size = stack_size(&stacks->sa);
-	if (stacks->bench.disorder <= 0.0 || stacks->size < 2)
-		return ;
-	if (stacks->size == 2)
-	{
-		sa(stacks);
-		return ;
-	}
 	if (stacks->has_strategy && stacks->strategy != ADAPTIVE)
 	{
 		if (stacks->strategy == SIMPLE)
@@ -30,15 +21,15 @@ void select_sort(t_stack *stacks)
 		else if (stacks->strategy == MEDIUM)
 			printf("todo: chunk_sort");
 		else if (stacks->strategy == COMPLEX)
-			printf("todo: radix sort");
+			printf("todo: radix_sort");
 		return ;
 	}
 	if (stacks->bench.disorder < 0.2)
 		printf("todo: selection_sort");
-	else if (stacks->bench.disorder >= 0.5)
-		printf("todo: radix sort");
-	else 
+	else if (stacks->bench.disorder < 0.5)
 		printf("todo: chunk_sort");
+	else
+		printf("todo: radix_sort");
 }
 
 int	stack_size(t_node **s)
@@ -62,7 +53,7 @@ double	disorder(t_node **s)
 	t_node			*trav;
 	
 	if (!s || !(*s) || !(*s)->next)
-		return (-1);	
+		return (-1);
 	temp = NULL;
 	trav = NULL;
 	temp = (*s);

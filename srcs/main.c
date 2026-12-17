@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/16 17:20:31 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:17:59 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,9 +62,18 @@ int	main(int ac, char *av[])
 		ft_putendl_fd("Error", 2);
 		return (1);
 	}
-	select_sort(&stacks);
+	stacks.bench.disorder = disorder(&stacks.sa);
+	stacks.size = stack_size(&stacks.sa);
+	if (stacks.bench.disorder > 0.0)
+	{
+		if (stacks.size == 2)
+			sa(&stacks);
+		else if (stacks.size == 3 && stacks.strategy == ADAPTIVE)
+			sort_three_args(&stacks);
+		else
+			select_sort(&stacks);
+	}
 	ft_test_print(&stacks);
-
 	free_nodes(&stacks.sa);
 	free_nodes(&stacks.sb);
 	return (0);
