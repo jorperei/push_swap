@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:30:41 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/16 18:44:47 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:32:22 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ t_node	*node_last(t_node *head)
 
 void	node_add_back(t_node **head, t_node *new)
 {
-	t_node	*last;
+	t_node			*last;
 
 	if (!head || !new)
 		return ;
@@ -58,7 +58,7 @@ void	node_add_back(t_node **head, t_node *new)
 	}
 	last = node_last(*head);
 	last->next = new;
-	new->index = new->prev->index + 1;
+	new->prev = last;
 }
 
 void	free_nodes(t_node **head)

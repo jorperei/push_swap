@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/16 17:51:36 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:36:22 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,8 @@ long	ft_atol(const char *str);
 double	disorder(t_node **s);
 int		stack_size(t_node **s);
 
+void	set_index(t_stack *stacks);
+
 /* --- OPS --- */
 void	swap(t_node **s);
 void	sa(t_stack *stack);
@@ -98,9 +100,13 @@ void	rra(t_stack *stack);
 void	rrb(t_stack *stack);
 void	rrr(t_stack *stack);
 
-/* --- desorder --- */
+/* --- disorder --- */
 
 void	select_sort(t_stack *stacks);
+
+/* --- Algorithms --- */
+
 void	sort_three_args(t_stack *stack);
+void	radix_sort(t_stack *stacks);
 
 #endif

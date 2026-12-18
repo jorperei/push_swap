@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/16 18:46:48 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:46:21 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	ft_test_print(t_stack *stacks)
 	printf("Bench mode: %u\n", stacks->bench.display);
 	printf("Stack size: %i\n", stacks->size);
 	print_both_stacks(stacks, "Before");
-
+	radix_sort(stacks);
 	print_both_stacks(stacks, "After");
 }
 
@@ -62,6 +62,7 @@ int	main(int ac, char *av[])
 		ft_putendl_fd("Error", 2);
 		return (1);
 	}
+	set_index(&stacks);
 	select_sort(&stacks);
 	ft_test_print(&stacks);
 

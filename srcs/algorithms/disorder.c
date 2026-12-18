@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
+/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:34:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/15 22:34:42 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/18 18:51:18 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	stack_size(t_node **s)
 	t_node			*temp;
 	i = 0;
 	temp = (*s);
-	while (temp)
+	while (temp)/* --- desorder --- */
 	{
 		temp = temp->next;
 		i++;
@@ -56,8 +56,8 @@ int	stack_size(t_node **s)
 }
 double	disorder(t_node **s)
 {
-	unsigned int	mistakes;
-	unsigned int	total_pairs;
+	double	mistakes;
+	double	total_pairs;
 	t_node			*temp;
 	t_node			*trav;
 	
@@ -79,5 +79,5 @@ double	disorder(t_node **s)
 		}
 		temp = temp->next;
 	}
-	return ((double)mistakes / total_pairs);
+	return (mistakes / total_pairs);
 }
