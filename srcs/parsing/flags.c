@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:50:39 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/15 21:00:34 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/19 15:36:40 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	flag_selector(t_stack *stacks, char *av)
 	return (0);
 }
 
-int	set_strat(t_stack *stacks, t_strategy strat)
+int	set_strat(t_stack *stacks, t_strat strat)
 {
 	if (stacks->has_strategy)
 		return (0);

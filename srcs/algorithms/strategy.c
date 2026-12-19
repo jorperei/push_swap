@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 13:48:42 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/19 14:24:37 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/19 15:37:51 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	choose_strategy(t_stack *stacks)
 {
-	t_strategy	strategy;
+	t_strat	strategy;
 
 	strategy = stacks->strategy;
 	if (strategy == ADAPTIVE)
@@ -22,7 +22,7 @@ void	choose_strategy(t_stack *stacks)
 	run_sort(stacks, strategy);
 }
 
-t_strategy	pick_by_disorder(float disorder)
+t_strat	pick_by_disorder(float disorder)
 {
 	if (disorder < 0.2)
 		return (SIMPLE);
@@ -31,13 +31,13 @@ t_strategy	pick_by_disorder(float disorder)
 	return (COMPLEX);
 }
 
-void	run_sort(t_stack *stacks, t_strategy strategy)
+void	run_sort(t_stack *stacks, t_strat strat)
 {
-	if (strategy == SIMPLE)
+	if (strat == SIMPLE)
 		selection_sort(stacks);
-	if (strategy == MEDIUM)
-		printf("todo: chunk_sort");
-	if (strategy == COMPLEX)
+	if (strat == MEDIUM)
+		chunk_sort(stacks);
+	if (strat == COMPLEX)
 		printf("todo: radix_sort");
 }
 

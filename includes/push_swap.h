@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/19 14:23:46 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/19 16:50:43 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,13 @@
 # include <fcntl.h>
 # include <stdbool.h>
 
-typedef enum e_strategy
+typedef enum e_strat
 {
 	ADAPTIVE,
 	SIMPLE,
 	MEDIUM,
 	COMPLEX
-}	t_strategy;
+}	t_strat;
 
 typedef struct s_bench
 {
@@ -40,18 +40,17 @@ typedef struct s_node
 	struct s_node	*next;
 	struct s_node	*prev;
 	int				content;
-	int				size;
+	int				final_index;
 }	t_node;
 
 typedef struct s_stack
 {
-	t_node		*sa;
-	t_node		*sb;
-	int			size;
-	int			index;
-	t_strategy	strategy;
-	bool		has_strategy;
-	t_bench		bench;
+	t_node	*sa;
+	t_node	*sb;
+	int		size;
+	t_strat	strategy;
+	bool	has_strategy;
+	t_bench	bench;
 }	t_stack;
 
 /* --- PARSING & UTILS --- */
@@ -67,7 +66,7 @@ int		add_number(t_node **head, char *str);
 void	free_split(char **split);
 
 int		flag_selector(t_stack *stacks, char *av);
-int		set_strat(t_stack *stacks, t_strategy strat);
+int		set_strat(t_stack *stacks, t_strat strat);
 
 int		is_valid_num(char *str);
 long	ft_atol(const char *str);
@@ -94,20 +93,27 @@ void	rrb(t_stack *stack);
 void	rrr(t_stack *stack);
 
 /* --- algorithms --- */
-double		disorder(t_node **s);
-int			stack_size(t_node **s);
-void		choose_strategy(t_stack *stacks);
-t_strategy	pick_by_disorder(float disorder);
-void		run_sort(t_stack *stacks, t_strategy strategy);
+double	disorder(t_node **s);
+int		stack_size(t_node **s);
+void	choose_strategy(t_stack *stacks);
+t_strat	pick_by_disorder(float disorder);
+void	run_sort(t_stack *stacks, t_strat strat);
 
-void		sort_three(t_stack *stack);
+void	sort_three(t_stack *stack);
 
 /* --- simple --- */
-void		selection_sort(t_stack *stack);
-void		rotate_min_to_top(t_stack *stack);
-int			find_min_index(t_stack *stack);
+void	selection_sort(t_stack *stack);
+void	rotate_min_to_top(t_stack *stack);
+int		find_min_index(t_stack *stack);
+
+/* --- medium --- */
+void	chunk_sort(t_stack *stack);
+void	assign_index(t_stack *stacks);
+void	push_chunks_to_b(t_stack *stacks);
+void	push_back_to_a(t_stack *stacks);
+int		find_max_index(t_node *sb, int max);
 
 /* --- test --- */
-void		print_both_stacks(t_stack *stacks, char *label);
+void	print_both_stacks(t_stack *stacks, char *label);
 
 #endif

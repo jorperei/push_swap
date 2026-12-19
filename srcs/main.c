@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/19 14:05:54 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/19 17:03:07 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ void	print_both_stacks(t_stack *stacks, char *label)
 	for (int i = 0; i < 11; i++)
 		sum += stacks->bench.moves[i];
 	printf("Ops count: %i\n\n", sum);
+	printf("disorder is:\t%f\n", stacks->bench.disorder);
 }
 
 void	ft_test_print(t_stack *stacks)
