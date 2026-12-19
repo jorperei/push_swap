@@ -6,52 +6,52 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 21:32:40 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/17 17:11:43 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/19 14:02:24 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	find_min(t_stack *stack)
+int	find_min_index(t_stack *stack)
 {
-	t_node	*aux;
-	int		little;
-	int		i_little;
+	t_node	*node;
+	int		min;
+	int		min_index;
 	int		i;
 
-	aux = stack->sa;
-	little = INT_MAX;
-	i_little = 0;
+	node = stack->sa;
+	min = node->content;
+	min_index = 0;
 	i = 0;
-	while (aux)
+	while (node)
 	{
-		if (aux->content < little)
+		if (node->content < min)
 		{
-			little = aux->content;
-			i_little = i;
+			min = node->content;
+			min_index = i;
 		}
+		node = node->next;
 		i++;
-		aux = aux->next;
 	}
-	return (i_little);
+	return (min_index);
 }
 
-void	rotate_mim_to_top(t_stack *stack)
+void	rotate_min_to_top(t_stack *stack)
 {
-	int	i_target;
+	int	index;
 
-	i_target = find_min(stack);
-	while (i_target > 0 && i_target < stack->size)
+	index = find_min_index(stack);
+	while (index > 0 && index < stack->size)
 	{
-		if (i_target < (stack->size / 2))
+		if (index < (stack->size / 2))
 		{
 			ra(stack);
-			i_target--;
+			index--;
 		}
 		else
 		{
 			rra(stack);
-			i_target++;
+			index++;
 		}
 	}
 }
@@ -59,12 +59,13 @@ void	rotate_mim_to_top(t_stack *stack)
 void	selection_sort(t_stack *stack)
 {
 	if (stack->size == 2)
+	{
 		sa(stack);
-	if (stack->size == 3)
-		sort_three(stack);
+		return ;
+	}
 	while (stack->size > 3)
 	{
-		rotate_mim_to_top(stack);
+		rotate_min_to_top(stack);
 		pb(stack);
 		stack->size--;
 	}

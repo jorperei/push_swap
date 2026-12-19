@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/17 17:09:12 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/19 14:23:46 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,6 @@ typedef struct s_stack
 }	t_stack;
 
 /* --- PARSING & UTILS --- */
-
 t_node	*node_new(int value);
 t_node	*node_last(t_node *head);
 void	node_add_back(t_node **head, t_node *new);
@@ -72,9 +71,6 @@ int		set_strat(t_stack *stacks, t_strategy strat);
 
 int		is_valid_num(char *str);
 long	ft_atol(const char *str);
-
-double	disorder(t_node **s);
-int		stack_size(t_node **s);
 
 /* --- OPS --- */
 void	swap(t_node **s);
@@ -97,16 +93,21 @@ void	rra(t_stack *stack);
 void	rrb(t_stack *stack);
 void	rrr(t_stack *stack);
 
-/* --- desorder --- */
-void	select_sort(t_stack *stacks);
-void	sort_three(t_stack *stack);
+/* --- algorithms --- */
+double		disorder(t_node **s);
+int			stack_size(t_node **s);
+void		choose_strategy(t_stack *stacks);
+t_strategy	pick_by_disorder(float disorder);
+void		run_sort(t_stack *stacks, t_strategy strategy);
+
+void		sort_three(t_stack *stack);
 
 /* --- simple --- */
-void	selection_sort(t_stack *stack);
-void	rotate_mim_to_top(t_stack *stack);
-int		find_min(t_stack *stack);
+void		selection_sort(t_stack *stack);
+void		rotate_min_to_top(t_stack *stack);
+int			find_min_index(t_stack *stack);
 
 /* --- test --- */
-void	print_both_stacks(t_stack *stacks, char *label);
+void		print_both_stacks(t_stack *stacks, char *label);
 
 #endif

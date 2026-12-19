@@ -6,45 +6,39 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 13:48:42 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/17 16:36:57 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/19 14:24:37 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	select_sort(t_stack *stacks)
+void	choose_strategy(t_stack *stacks)
 {
-	if (stacks->has_strategy && stacks->strategy != ADAPTIVE)
-	{
-		if (stacks->strategy == SIMPLE)
-			selection_sort(stacks);
-		else if (stacks->strategy == MEDIUM)
-			printf("todo: chunk_sort");
-		else if (stacks->strategy == COMPLEX)
-			printf("todo: radix_sort");
-		return ;
-	}
-	if (stacks->bench.disorder < 0.2)
-		selection_sort(stacks);
-	else if (stacks->bench.disorder < 0.5)
-		printf("todo: chunk_sort");
-	else
-		printf("todo: radix_sort");
+	t_strategy	strategy;
+
+	strategy = stacks->strategy;
+	if (strategy == ADAPTIVE)
+		strategy = pick_by_disorder(stacks->bench.disorder);
+	run_sort(stacks, strategy);
 }
 
-int	stack_size(t_node **s)
+t_strategy	pick_by_disorder(float disorder)
 {
-	unsigned int	i;
-	t_node			*temp;
+	if (disorder < 0.2)
+		return (SIMPLE);
+	if (disorder < 0.5)
+		return (MEDIUM);
+	return (COMPLEX);
+}
 
-	i = 0;
-	temp = (*s);
-	while (temp)
-	{
-		temp = temp->next;
-		i++;
-	}
-	return (i);
+void	run_sort(t_stack *stacks, t_strategy strategy)
+{
+	if (strategy == SIMPLE)
+		selection_sort(stacks);
+	if (strategy == MEDIUM)
+		printf("todo: chunk_sort");
+	if (strategy == COMPLEX)
+		printf("todo: radix_sort");
 }
 
 double	disorder(t_node **s)
@@ -73,4 +67,19 @@ double	disorder(t_node **s)
 		temp = temp->next;
 	}
 	return ((double)mistakes / total_pairs);
+}
+
+int	stack_size(t_node **s)
+{
+	unsigned int	i;
+	t_node			*temp;
+
+	i = 0;
+	temp = (*s);
+	while (temp)
+	{
+		temp = temp->next;
+		i++;
+	}
+	return (i);
 }

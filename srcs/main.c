@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/17 17:02:17 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/19 14:05:54 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	main(int ac, char *av[])
 		else if (stacks.size == 3 && stacks.strategy == ADAPTIVE)
 			sort_three(&stacks);
 		else
-			select_sort(&stacks);
+			choose_strategy(&stacks);
 	}
 	print_both_stacks(&stacks, "After");
 	free_nodes(&stacks.sa);
