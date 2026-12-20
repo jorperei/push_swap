@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/19 16:50:43 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/20 18:48:24 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,12 @@ void	push_chunks_to_b(t_stack *stacks);
 void	push_back_to_a(t_stack *stacks);
 int		find_max_index(t_node *sb, int max);
 
+/* --- benchmark --- */
+void	benchmark(t_stack *stacks);
+void	set_bench_info(t_stack *stacks, t_strat strat);
+void	print_disorder(double disorder);
+void	print_ops(int *moves);
+
 /* --- test --- */
 void	print_both_stacks(t_stack *stacks, char *label);
-
 #endif

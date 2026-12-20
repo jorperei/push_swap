@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 21:35:01 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/19 16:59:08 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/20 18:58:12 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,14 +103,14 @@ void	assign_index(t_stack *stacks)
 
 void	chunk_sort(t_stack *stacks)
 {
-		if (stacks->size == 2)
-			sa(stacks);
-		else if (stacks->size == 3)
-			sort_three(stacks);
-		else
-		{
-			assign_index(stacks);
-			push_chunks_to_b(stacks);
-			push_back_to_a(stacks);
-		}
+	if (stacks->size == 2)
+		sa(stacks);
+	else if (stacks->size == 3)
+		sort_three(stacks);
+	else
+	{
+		assign_index(stacks);
+		push_chunks_to_b(stacks);
+		push_back_to_a(stacks);
+	}
 }

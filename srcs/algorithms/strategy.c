@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 13:48:42 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/19 15:37:51 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/20 18:47:03 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ void	run_sort(t_stack *stacks, t_strat strat)
 		chunk_sort(stacks);
 	if (strat == COMPLEX)
 		printf("todo: radix_sort");
+	set_bench_info(stacks, strat);
 }
 
 double	disorder(t_node **s)

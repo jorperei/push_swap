@@ -6,7 +6,7 @@
 /*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/19 17:03:07 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/20 18:49:15 by fedacax          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 void	print_both_stacks(t_stack *stacks, char *label)
 {
 	t_node	*temp;
-	int		sum;
 
 	printf("\n=== %s ===\n", label);
 	printf("Stack A: ");
@@ -33,19 +32,6 @@ void	print_both_stacks(t_stack *stacks, char *label)
 		temp = temp->next;
 	}
 	printf("\n\n");
-	sum = 0;
-	for (int i = 0; i < 11; i++)
-		sum += stacks->bench.moves[i];
-	printf("Ops count: %i\n\n", sum);
-	printf("disorder is:\t%f\n", stacks->bench.disorder);
-}
-
-void	ft_test_print(t_stack *stacks)
-{
-	printf("\ndisorder is:\t%f\n", stacks->bench.disorder);
-	printf("Stack size:\t%i\n", stacks->size);
-	printf("Strat is:\t%u\n", stacks->strategy);
-	printf("Bench mode:\t%u\n", stacks->bench.display);
 }
 
 int	main(int ac, char *av[])
@@ -62,8 +48,7 @@ int	main(int ac, char *av[])
 	}
 	stacks.bench.disorder = disorder(&stacks.sa);
 	stacks.size = stack_size(&stacks.sa);
-	ft_test_print(&stacks);
-	print_both_stacks(&stacks, "Before");
+	//print_both_stacks(&stacks, "Before");
 	if (stacks.bench.disorder > 0.0)
 	{
 		if (stacks.size == 2 && stacks.strategy == ADAPTIVE)
@@ -73,7 +58,9 @@ int	main(int ac, char *av[])
 		else
 			choose_strategy(&stacks);
 	}
-	print_both_stacks(&stacks, "After");
+	if (stacks.bench.display)
+		benchmark(&stacks);
+	//print_both_stacks(&stacks, "After");
 	free_nodes(&stacks.sa);
 	free_nodes(&stacks.sb);
 	return (0);
