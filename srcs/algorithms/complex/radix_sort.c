@@ -65,7 +65,7 @@ void	radix_sort(t_stack *stacks)
 	while ((max >> bits) != 0)
 		bits++;
 	get_rank(stacks->sa);
-	while (bit < bits - 1)
+	while (bit < bits)
 	{
 		if (disorder(&stacks->sa) == 0.0)
 			return ;
