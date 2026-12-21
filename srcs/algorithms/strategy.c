@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   strategy.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
+/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 13:48:42 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/19 15:37:51 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/21 16:57:17 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,8 @@ void	run_sort(t_stack *stacks, t_strat strat)
 
 double	disorder(t_node **s)
 {
-	unsigned int	mistakes;
-	unsigned int	total_pairs;
+	double	mistakes;
+	double	total_pairs;
 	t_node			*temp;
 	t_node			*trav;
 
@@ -66,7 +66,7 @@ double	disorder(t_node **s)
 		}
 		temp = temp->next;
 	}
-	return ((double)mistakes / total_pairs);
+	return (mistakes / total_pairs);
 }
 
 int	stack_size(t_node **s)

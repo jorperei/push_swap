@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
+/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:27:47 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/19 16:50:43 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/21 16:54:06 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,8 @@ typedef struct s_node
 	struct s_node	*next;
 	struct s_node	*prev;
 	int				content;
+	int				index;
+	int				rank;
 	int				final_index;
 }	t_node;
 
@@ -70,6 +72,11 @@ int		set_strat(t_stack *stacks, t_strat strat);
 
 int		is_valid_num(char *str);
 long	ft_atol(const char *str);
+
+double	disorder(t_node **s);
+int		stack_size(t_node **s);
+
+void	set_index(t_stack *stacks);
 
 /* --- OPS --- */
 void	swap(t_node **s);
@@ -112,6 +119,9 @@ void	assign_index(t_stack *stacks);
 void	push_chunks_to_b(t_stack *stacks);
 void	push_back_to_a(t_stack *stacks);
 int		find_max_index(t_node *sb, int max);
+
+/* --- complex --- */
+void	radix_sort(t_stack *stacks);
 
 /* --- test --- */
 void	print_both_stacks(t_stack *stacks, char *label);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stackutils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
+/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:30:41 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/15 22:29:41 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/18 18:32:22 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ t_node	*node_new(int value)
 	if (!node)
 		return (NULL);
 	node->content = value;
+	node->index = 0;
 	node->next = NULL;
 	return (node);
 }
@@ -46,7 +47,7 @@ t_node	*node_last(t_node *head)
 
 void	node_add_back(t_node **head, t_node *new)
 {
-	t_node	*last;
+	t_node			*last;
 
 	if (!head || !new)
 		return ;
@@ -57,6 +58,7 @@ void	node_add_back(t_node **head, t_node *new)
 	}
 	last = node_last(*head);
 	last->next = new;
+	new->prev = last;
 }
 
 void	free_nodes(t_node **head)

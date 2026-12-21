@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fedacax <fedacax@student.42porto.com>      +#+  +:+       +#+        */
+/*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:27:04 by fedacax           #+#    #+#             */
-/*   Updated: 2026/12/19 17:03:07 by fedacax          ###   ########.fr       */
+/*   Updated: 2026/12/21 17:01:11 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,8 @@ int	main(int ac, char *av[])
 	}
 	stacks.bench.disorder = disorder(&stacks.sa);
 	stacks.size = stack_size(&stacks.sa);
+	set_index(&stacks);
+	selection_sort(&stacks);
 	ft_test_print(&stacks);
 	print_both_stacks(&stacks, "Before");
 	if (stacks.bench.disorder > 0.0)

@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:00:23 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/11 18:29:09 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:35:49 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,4 +57,26 @@ int	is_valid_num(char *str)
 		i++;
 	}
 	return (1);
+}
+void	set_index(t_stack *stacks)
+{
+	t_node	*trav;
+	int		i;
+
+	i = 0;
+	trav = stacks->sa;
+	while (trav)
+	{
+		trav->index = i;
+		trav = trav->next;
+		i++;
+	}
+	trav = stacks->sb;
+	i = 0;
+	while (trav)
+	{
+		trav->index = i;
+		trav = trav->next;
+		i++;
+	}
 }
